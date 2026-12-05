@@ -18,8 +18,5 @@ Requires .NET 10 SDK and Dalamud API 15 development assemblies. Run `bash build.
 
 ## Development status
 
-The plugin uses native UI nodes with a small interactive hit target and a scoped native cursor handoff. It uses a throttled HUD watchdog and existing keyboard state rather than background threads or global hooks. Local v0.2.0 testing succeeded on X11/Proton; native Windows and other Wine/Proton installations still require validation. The v1.0.0 branding/packaging build has not been compiled or tested yet.
+The plugin uses native UI nodes with a small interactive hit target and a scoped native cursor handoff. It uses a throttled HUD watchdog and existing keyboard state rather than background threads or global hooks.
 
-## Transparency and licensing
-
-ChatGPT substantially assisted implementation, debugging, documentation and the geometric installer icon. The developer specified behavior and performed iterative local builds and regression tests. The developer must personally review the code and choose a license before publication. The icon is an AI-assisted vector draft; its SVG source is included. No official Dalamud acceptance or Square Enix endorsement is claimed. Use of third-party tools carries account risk.
