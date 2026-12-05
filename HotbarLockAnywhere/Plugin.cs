@@ -7,6 +7,7 @@ using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.Command;
 using Dalamud.Game.Config;
 using Dalamud.Interface.Utility;
+using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -37,6 +38,8 @@ public sealed unsafe partial class Plugin : IDalamudPlugin
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
     private readonly Configuration config;
+    private readonly WindowSystem windowSystem = new() { Namespace = "HotbarLockAnywhere" };
+    private readonly SettingsWindow settingsWindow;
     private readonly object gate = new();
     // Native pointers are only resolved/dereferenced on the framework thread.
     // Cached addresses are identity tokens, never dereferenced.
@@ -79,6 +82,8 @@ public sealed unsafe partial class Plugin : IDalamudPlugin
         config.OffsetX = Sanitize(config.OffsetX);
         config.OffsetY = Sanitize(config.OffsetY);
         NormalizeHotkeys();
+        settingsWindow = new SettingsWindow(this);
+        windowSystem.AddWindow(settingsWindow);
         commandRegistered = Commands.AddHandler(Command, new CommandInfo(OnCommand) { HelpMessage = "Open settings. Subcommands: reset, move, hide, show, toggle." });
         shortCommandRegistered = Commands.AddHandler(ShortCommand, new CommandInfo(OnCommand) { HelpMessage = "Hotbar Lock Anywhere settings. Alias of /hotbarlock." });
         if (!commandRegistered) Log.Warning("Could not register /hotbarlock; the command may already be in use.");
@@ -89,7 +94,7 @@ public sealed unsafe partial class Plugin : IDalamudPlugin
         Pi.UiBuilder.Draw += Draw;
         Pi.UiBuilder.OpenConfigUi += OpenMenu;
         Pi.UiBuilder.OpenMainUi += OpenMenu;
-        Log.Information("Hotbar Lock Anywhere v1.0.0 loaded.");
+        Log.Information("Hotbar Lock Anywhere v1.0.1 loaded.");
     }
 
     private static float Sanitize(float value) => float.IsFinite(value) ? Math.Clamp(value, -MaxOffset, MaxOffset) : 0f;
@@ -383,44 +388,61 @@ public sealed unsafe partial class Plugin : IDalamudPlugin
         }
     }
 
-    private void Draw()
+    private sealed class SettingsWindow : Window
+    {
+        private readonly Plugin plugin;
+
+        public SettingsWindow(Plugin plugin) : base("Hotbar Lock Anywhere###HLASettings")
+        {
+            this.plugin = plugin;
+            Flags = ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse;
+            Size = new Vector2(340, 0);
+            SizeCondition = ImGuiCond.FirstUseEver;
+            ShowCloseButton = true;
+            DisableFadeInFadeOut = true;
+        }
+
+        public override void Draw() => plugin.DrawSettingsContents();
+    }
+
+    private void DrawSettingsContents()
     {
         Snapshot view;
         bool failed, hidden;
         lock (gate) { if (disposed) return; view = snapshot; failed = faulted; hidden = config.PadlockHidden; }
+        if (failed) ImGui.TextWrapped("Padlock update stopped. Reload the plugin; details in /xllog.");
+        else if (hidden) ImGui.TextUnformatted("Padlock hidden");
+        else if (editing) ImGui.TextUnformatted("Drag the padlock, then select Lock.");
+        else ImGui.TextUnformatted("Placement locked");
+
+        if (failed) ImGui.BeginDisabled();
+        if (ImGui.Button(editing ? "Lock###Placement" : "Unlock###Placement")) TogglePlacement();
+        ImGui.SameLine();
+        if (ImGui.Button("Reset")) Reset();
+        ImGui.SameLine();
+        if (ImGui.Button(hidden ? "Show###Visibility" : "Hide###Visibility")) ToggleVisibility();
+        if (failed) ImGui.EndDisabled();
+        if (!failed && !hidden && !view.Available) ImGui.TextDisabled("Waiting for Hotbar 1.");
+        ImGui.Separator();
+        ImGui.TextUnformatted("Hotkeys");
+        DrawHotkeySettings();
+    }
+
+    private void Draw()
+    {
+        lock (gate) { if (disposed) return; }
         bool wasMenuOpen = menuOpen;
         hotkeyTextInput = ImGui.GetIO().WantTextInput;
-        if (menuOpen)
-        {
-            ImGui.SetNextWindowSize(new Vector2(340, 0), ImGuiCond.FirstUseEver);
-            bool windowOpen = true;
-            if (ImGui.Begin("Hotbar Lock Anywhere###HLASettings", ref windowOpen, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse))
-            {
-                if (failed) ImGui.TextWrapped("Padlock update stopped. Reload the plugin; details in /xllog.");
-                else if (hidden) ImGui.TextUnformatted("Padlock hidden");
-                else if (editing) ImGui.TextUnformatted("Drag the padlock, then select Lock.");
-                else ImGui.TextUnformatted("Placement locked");
-
-                if (failed) ImGui.BeginDisabled();
-                if (ImGui.Button(editing ? "Lock###Placement" : "Unlock###Placement")) TogglePlacement();
-                ImGui.SameLine();
-                if (ImGui.Button("Reset")) Reset();
-                ImGui.SameLine();
-                if (ImGui.Button(hidden ? "Show###Visibility" : "Hide###Visibility")) ToggleVisibility();
-                if (failed) ImGui.EndDisabled();
-                if (!failed && !hidden && !view.Available) ImGui.TextDisabled("Waiting for Hotbar 1.");
-                ImGui.Separator();
-                ImGui.TextUnformatted("Hotkeys");
-                DrawHotkeySettings();
-            }
-            ImGui.End();
-            if (!windowOpen) menuOpen = false;
-        }
+        settingsWindow.IsOpen = menuOpen;
+        // Consume recording Escape before the window host checks it; retain native close-event inhibition.
+        lock (gate) settingsWindow.RespectCloseHotkey = AllowSettingsCloseHotkey();
+        windowSystem.Draw();
+        menuOpen = settingsWindow.IsOpen;
         if (!menuOpen && wasMenuOpen && editing) FinishEditing();
         lock (gate)
         {
             if (!menuOpen) CancelCapture();
-            view = snapshot;
+            var view = snapshot;
             SampleHotkeys();
             DrawInteractivePointer(view);
         }
@@ -687,6 +709,7 @@ public sealed unsafe partial class Plugin : IDalamudPlugin
     public void Dispose()
     {
         Pi.UiBuilder.Draw -= Draw;
+        windowSystem.RemoveAllWindows();
         Pi.UiBuilder.OpenConfigUi -= OpenMenu;
         Pi.UiBuilder.OpenMainUi -= OpenMenu;
         if (shortCommandRegistered) Commands.RemoveHandler(ShortCommand);
