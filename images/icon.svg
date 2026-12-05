@@ -1,10 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect x="16" y="16" width="480" height="480" rx="100" fill="#151e2a"/>
-  <rect x="25" y="25" width="462" height="462" rx="91" fill="none" stroke="#34465b" stroke-width="2"/>
-  <g fill="none" stroke="#e3d9b9" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M166 234V176a90 90 0 0 1 180 0v58"/>
-    <rect x="126" y="234" width="260" height="187" rx="29"/>
-    <circle cx="256" cy="306" r="16"/>
-    <path d="M256 322v42"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1024 1024" data-icon-studio="eyJ2IjoxLCJ0aXRsZSI6IkxvY2siLCJtb2RlbCI6IjxzdmcgeG1sbnM9XCJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Z1wiIHhtbG5zOmlua3NjYXBlPVwiaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZVwiIHdpZHRoPVwiMTAyNFwiIGhlaWdodD1cIjEwMjRcIiB2aWV3Qm94PVwiMCAwIDEwMjQgMTAyNFwiPlxuICBcbiAgPGcgaWQ9XCJvdXRsaW5lXCIgaW5rc2NhcGU6Z3JvdXBtb2RlPVwibGF5ZXJcIiBpbmtzY2FwZTpsYWJlbD1cIkdyYWRpZW50IG91dGxpbmVcIj5cbiAgICA8cGF0aCBkPVwiTTMwNyAyMEg3MTdMMTAwNCAzMDdWNzE3TDcxNyAxMDA0SDMwN0wyMCA3MTdWMzA3WlwiIGlkPVwicGF0aDFcIiBkYXRhLXVpZD1cInAxXCIgc3Ryb2tlLXdpZHRoPVwiMVwiLz5cbiAgPC9nPlxuICA8ZyBpZD1cImJhY2tncm91bmRcIiBpbmtzY2FwZTpncm91cG1vZGU9XCJsYXllclwiIGlua3NjYXBlOmxhYmVsPVwiQmFja2dyb3VuZFwiPlxuICAgIDxwYXRoIGQ9XCJNMzMxIDc2SDY5M0w5NDggMzMxVjY5M0w2OTMgOTQ4SDMzMUw3NiA2OTNWMzMxWlwiIGlkPVwicGF0aDJcIiBkYXRhLXVpZD1cInAyXCIgc3Ryb2tlLXdpZHRoPVwiMVwiLz5cbiAgPC9nPlxuICA8ZyBpZD1cImZhY2VcIiBpbmtzY2FwZTpncm91cG1vZGU9XCJsYXllclwiIGlua3NjYXBlOmxhYmVsPVwiRmFjZVwiPlxuICAgIDxnIGlkPVwiYXJ0d29ya1wiIGlua3NjYXBlOmdyb3VwbW9kZT1cImxheWVyXCIgaW5rc2NhcGU6bGFiZWw9XCJNb2R1bGUgYXJ0d29ya1wiIHRyYW5zZm9ybT1cInNjYWxlKDE2KVwiPlxuICAgICAgPHBhdGggaWQ9XCJsb2NrXCIgZD1cIk0yNCAyOVYyNGE4IDggMCAwIDEgMTYgMHY1IE0yMiAyOWgyMHYxN0gyMnogTTMyIDM2djVcIiBzdHJva2Utd2lkdGg9XCI0XCIgc3Ryb2tlLWxpbmVjYXA9XCJyb3VuZFwiIHN0cm9rZS1saW5lam9pbj1cInJvdW5kXCIgZGF0YS11aWQ9XCJwM1wiLz5cbiAgICA8L2c+XG4gIDwvZz5cbjwvc3ZnPiIsInZiIjpbMCwwLDEwMjQsMTAyNF0sInNpemUiOlsxMDI0LDEwMjRdLCJzbG90cyI6eyJwMSI6eyJmaWxsIjp7InJvbGUiOiJncmFkaWVudCJ9LCJzdHJva2UiOnsicGFpbnQiOnsidHlwZSI6Im5vbmUifX0sIm9wYWNpdHkiOjF9LCJwMiI6eyJmaWxsIjp7InJvbGUiOiJiYWNrZ3JvdW5kIn0sInN0cm9rZSI6eyJwYWludCI6eyJ0eXBlIjoibm9uZSJ9fSwib3BhY2l0eSI6MX0sInAzIjp7ImZpbGwiOnsicGFpbnQiOnsidHlwZSI6Im5vbmUifX0sInN0cm9rZSI6eyJyb2xlIjoiZmFjZSJ9LCJvcGFjaXR5IjoxfX0sIm5leHRVaWQiOjQsInJvbGVzIjp7ImdyYWRpZW50Ijp7InR5cGUiOiJsaW5lYXIiLCJzdG9wcyI6W3sib2Zmc2V0IjowLCJjb2xvciI6IiM5MTQxYWMiLCJvcGFjaXR5IjoxfSx7Im9mZnNldCI6MC40NzM2ODQyMTA1MjYzMTU3NiwiY29sb3IiOiIjMTZhNmEwIiwib3BhY2l0eSI6MX1dLCJleHRlbnQiOiJjYW52YXMiLCJhbmdsZSI6MzA1LCJyYWRpdXMiOjEwMCwib3BhY2l0eSI6MX0sImJhY2tncm91bmQiOnsidHlwZSI6InNvbGlkIiwiY29sb3IiOiIjMTAxYzJiIiwib3BhY2l0eSI6MX0sImZhY2UiOnsidHlwZSI6ImxpbmsiLCJyb2xlIjoiZ3JhZGllbnQiLCJleHRlbnQiOiJncm91cCJ9LCJlZGdlIjp7InR5cGUiOiJzb2xpZCIsImNvbG9yIjoiI2RmY2FmZiIsIm9wYWNpdHkiOjF9fSwiZWZmZWN0cyI6eyJzaGFkb3ciOnsib24iOmZhbHNlLCJwYWludCI6eyJ0eXBlIjoic29saWQiLCJjb2xvciI6IiMwMDAwMDAiLCJvcGFjaXR5IjoxfSwib3BhY2l0eSI6MC41LCJkeCI6MCwiZHkiOjEuNSwic29mdCI6MS41fSwiZ2xvdyI6eyJvbiI6ZmFsc2UsInBhaW50Ijp7InR5cGUiOiJsaW5rIiwicm9sZSI6ImdyYWRpZW50IiwiZXh0ZW50IjoiaW5oZXJpdCJ9LCJvcGFjaXR5IjowLjQ1LCJzaXplIjozfSwicmltIjp7Im9uIjp0cnVlLCJ3aWR0aCI6MC43LCJpbnNldCI6MC41LCJvcGFjaXR5IjowLjg1fSwiZ2xvc3MiOnsib24iOnRydWUsIm9wYWNpdHkiOjAuMTYsImhlaWdodCI6NTUsImFuZ2xlIjoxODAsIm92ZXIiOmZhbHNlfX0sImxheW91dCI6eyJzY2FsZSI6OTQsIngiOjAsInkiOjAsInJvdGF0ZSI6MCwid2VpZ2h0Ijo2MCwiaW5uZXIiOjEwMH0sIm5hbWUiOiJMQVctbG9jayJ9">
+  <title>Lock</title>
+  <defs>
+    <linearGradient id="studio-gradient-1" gradientUnits="userSpaceOnUse" x1="1096.1185" y1="921.0042" x2="-72.1185" y2="102.9958">
+      <stop offset="0" stop-color="#9141ac"/>
+      <stop offset="0.4737" stop-color="#16a6a0"/>
+    </linearGradient>
+    <linearGradient id="studio-gradient-2" gradientUnits="userSpaceOnUse" x1="718.9172" y1="641.845" x2="305.0828" y2="352.075" gradientTransform="matrix(0.066489 0 0 0.066489 -2.042553 -2.042553)">
+      <stop offset="0" stop-color="#9141ac"/>
+      <stop offset="0.4737" stop-color="#16a6a0"/>
+    </linearGradient>
+    <linearGradient id="studio-gradient-3" gradientUnits="userSpaceOnUse" x1="512" y1="76" x2="512" y2="948">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="outline" inkscape:groupmode="layer" inkscape:label="Gradient outline">
+    <path d="M307 20H717L1004 307V717L717 1004H307L20 717V307Z" id="path1" stroke-width="1" fill="url(#studio-gradient-1)" stroke="none"/>
+  </g>
+  <g id="background" inkscape:groupmode="layer" inkscape:label="Background">
+    <path d="M331 76H693L948 331V693L693 948H331L76 693V331Z" id="path2" stroke-width="1" fill="#101c2b" stroke="none"/>
+  </g>
+  <g id="studio-rim" inkscape:groupmode="layer" inkscape:label="Rim light" opacity="0.85">
+    <path d="M331 76H693L948 331V693L693 948H331L76 693V331Z" stroke-width="7.314" fill="none" stroke="#dfcaff" transform="translate(512 512) scale(0.980037) translate(-512 -512)" stroke-linejoin="round"/>
+  </g>
+  <g id="studio-gloss" inkscape:groupmode="layer" inkscape:label="Gloss">
+    <path d="M331 76H693L948 331V693L693 948H331L76 693V331Z" stroke-width="1" fill="url(#studio-gradient-3)" stroke="none" fill-opacity="0.16"/>
+  </g>
+  <g id="face" inkscape:groupmode="layer" inkscape:label="Face" transform="translate(512 512) rotate(0) scale(0.94) translate(-512 -512)">
+    <g id="artwork" inkscape:groupmode="layer" inkscape:label="Module artwork" transform="scale(16)">
+      <path id="lock" d="M24 29V24a8 8 0 0 1 16 0v5 M22 29h20v17H22z M32 36v5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="url(#studio-gradient-2)"/>
+    </g>
   </g>
 </svg>

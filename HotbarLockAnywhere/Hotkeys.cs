@@ -19,6 +19,7 @@ public sealed unsafe partial class Plugin
     private long pendingHotkeyUntil;
     private bool hotkeysArmed, previousPlacementDown, previousVisibilityDown, captureArmed, captureGameArmed;
     private bool hotkeyFault, gameKeyFault;
+    private bool suppressEscapeCloseUntilRelease, escapeConsumeFault;
     private volatile bool hotkeyTextInput;
     private string bindingNotice = "";
 
@@ -229,7 +230,7 @@ public sealed unsafe partial class Plugin
             DrawBindingRow(HotkeyAction.Placement, "Toggle placement");
             DrawBindingRow(HotkeyAction.Visibility, "Toggle visibility");
             if (captureAction != HotkeyAction.None)
-                ImGui.TextWrapped("Press a key or key combination. Esc cancels.");
+                ImGui.TextWrapped("Press a key or key combination. Esc or clicking the binding again cancels.");
             if (!string.IsNullOrEmpty(bindingNotice)) ImGui.TextWrapped(bindingNotice);
             ImGui.TextDisabled("Choose shortcuts not already used by the game.");
         }
@@ -270,13 +271,63 @@ public sealed unsafe partial class Plugin
         bindingNotice = "";
     }
 
+    // Keep WindowSystem's normal close-event inhibition enabled while recording.
+    // Setting RespectCloseHotkey=false also allows native ATK close events through.
+    // Consume only the Escape key that belongs to this capture, before WindowSystem
+    // reads it. ImGui's independent key state keeps the release latch alive.
+    private bool AllowSettingsCloseHotkey()
+    {
+        if (!menuOpen)
+        {
+            suppressEscapeCloseUntilRelease = false;
+            return true;
+        }
+        if (captureAction == HotkeyAction.None && !suppressEscapeCloseUntilRelease)
+            return true;
+
+        bool escape = ImDown(ImGuiKey.Escape) || ImPressed(ImGuiKey.Escape) ||
+            GameDown((int)VirtualKey.ESCAPE);
+        if (captureAction != HotkeyAction.None && escape)
+        {
+            CancelCapture();
+            suppressEscapeCloseUntilRelease = true;
+        }
+        if (!suppressEscapeCloseUntilRelease) return true;
+        if (!escape)
+        {
+            suppressEscapeCloseUntilRelease = false;
+            return true;
+        }
+        try
+        {
+            // Clear all state bits for Escape only, not the entire key buffer.
+            // Never write a pressed key or change any saved game binding.
+            if (KeyState.IsVirtualKeyValid((int)VirtualKey.ESCAPE))
+                KeyState.SetRawValue((int)VirtualKey.ESCAPE, 0);
+            return true; // Preserve native close-event inhibition on this frame.
+        }
+        catch (Exception ex)
+        {
+            // Keep the settings window open if the API cannot consume Escape.
+            // Game-side suppression may be unavailable in this case.
+            if (!escapeConsumeFault) Log.Warning($"Could not consume recording Escape: {ex.Message}");
+            escapeConsumeFault = true;
+            return false;
+        }
+    }
+
     // Scan the supported key set only while recording. Do not depend on the
     // settings window retaining keyboard focus or on a game-buffer key event.
     private void SampleCapture()
     {
         try
         {
-            if (!menuOpen || ImPressed(ImGuiKey.Escape)) { CancelCapture(); return; }
+            if (!menuOpen) { CancelCapture(); return; }
+            if (ImDown(ImGuiKey.Escape) || ImPressed(ImGuiKey.Escape) || GameDown((int)VirtualKey.ESCAPE))
+            {
+                AllowSettingsCloseHotkey();
+                return;
+            }
             if (ImGui.GetIO().KeySuper || hotkeyTextInput) return;
             bool imguiHeld = false, gameHeld = false;
             int imguiCandidate = 0, gameCandidate = 0;

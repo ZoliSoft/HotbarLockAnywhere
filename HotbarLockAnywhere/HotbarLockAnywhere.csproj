@@ -5,14 +5,20 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Author>ZoliSoft</Author>
     <RepoUrl>https://github.com/ZoliSoft/HotbarLockAnywhere</RepoUrl>
     <IconUrl>https://raw.githubusercontent.com/ZoliSoft/HotbarLockAnywhere/main/images/icon.png</IconUrl>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <Name>Hotbar Lock Anywhere</Name>
     <Punchline>Move the native Hotbar 1 padlock wherever you want.</Punchline>
-    <Description>Unlock placement, drag the native hotbar padlock, then relock placement. Includes configurable placement and visibility hotkeys and a reset to its original position. Open settings with /law. Installer icon created with AI assistance.</Description>
+    <Description>Unlock placement, drag the native hotbar padlock, then relock placement. Includes configurable placement and visibility hotkeys and a reset to its original position. Open settings with /law.</Description>
     <Tags>hotbar;hud;ui;padlock</Tags>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Dalamud's development loader checks images/icon.png beside the DLL. -->
+    <Content Include="../images/icon.png" Link="images/icon.png" TargetPath="images/icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 </Project>

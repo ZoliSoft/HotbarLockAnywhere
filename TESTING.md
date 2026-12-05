@@ -1,13 +1,13 @@
-# 1.0.0 release candidate — acceptance tests
+# 1.0.1 release candidate — acceptance tests
 
-Build against API 15 with zero errors. Retain v0.2.0 as a recovery build. Use only one enabled version. Test with the existing config and (optionally, after backing up the config) a fresh config.
+Build against API 15 with zero errors. Retain v1.0.0 or the locally verified v0.2.0 as a recovery build. Use only one enabled version. Test with the existing config and (optionally, after backing up the config) a fresh config.
 
 ## UI and keyboard
 
 - [ ] `/law` and `/hotbarlock` open a compact settings window. Unlock/Lock, Reset, Hide/Show are on one row. No diagnostic/compatibility/performance sections.
 - [ ] Existing position, visibility and hotkeys carry over. New users begin with unbound shortcuts.
 - [ ] Click the first binding button; press an unused F-key. It saves and displays the selected key. Recording itself does not execute either shortcut.
-- [ ] Record Ctrl+Shift+F10 for visibility. Modifier-only presses do not commit a binding. Esc cancels without changing the old binding. Clear unbinds it.
+- [ ] Record Ctrl+Shift+F10 for visibility. Modifier-only presses do not commit a binding. Esc cancels without changing the old binding, closing settings, or opening the native game menu. Test with an existing binding and with an unbound action. Hold Escape for several frames, release it, then press again: normal window closing resumes. With settings closed, Escape opens/closes the native game menu normally. Clicking the recording button again also cancels. Clear unbinds it.
 - [ ] Try assigning the same combination to both actions. It is rejected, the original binding is retained and the recorder accepts a different combination after release.
 - [ ] Holding a primary key does not repeatedly toggle. Release and press again to toggle once more. Extra modifiers do not match. Same primary key with different modifier combinations invokes the intended action.
 - [ ] Test both hotkeys with settings open and closed. Close settings while recording, reopen and verify no capture is active.
@@ -29,9 +29,9 @@ Repeat the above on API 15 under native Windows and supported Wine/Proton instal
 
 ## Release checks
 
-- [ ] Verify ZoliSoft author, 1.0.0 assembly version, /law description and icon URL in the generated JSON manifest.
+- [ ] Verify ZoliSoft author, 1.0.1 assembly version, /law description and icon URL in the generated JSON manifest.
 - [ ] Generate and commit packages.lock.json from the actual Release build.
-- [ ] Verify icon on the public repository and in the installer; review or replace AI-assisted icon before submission.
-- [ ] Review Dalamud Windowing API and resolve or confirm acceptability of the current settings window.
-- [ ] Choose a source license and verify third-party obligations.
+- [ ] Verify `build/images/icon.png` matches `images/icon.png`; restart the game if the development installer has cached the previous icon. Verify icon on the public repository and in the installer; confirm the new handmade ZoliSoft artwork is displayed.
+- [ ] Verify the migrated WindowSystem settings window: open via commands and plugin settings button; close via X and Escape; Escape cancels recording first; closing during placement relocks; verify window focus and pinning behavior.
+- [x] MIT license present in repository. Verify third-party obligations before submission.
 - [ ] Author review and platform testing; write own AI disclosure and PR text.
