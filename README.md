@@ -4,6 +4,10 @@
 
 **ZoliSoft · v1.0.1 release candidate · Dalamud API 15**
 
+If you appreciate my efforts, please consider supporting through tips!
+
+[![Support ZoliSoft on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/zolisoft)
+
 Move the native Hotbar 1 padlock anywhere on your HUD, hide it when you do not need it, and configure hotkeys for placement and visibility. The previous functional baseline passed local X11/Proton testing. Version 1.0.1 adds the author-created installer icon and migrates the configuration window to Dalamud WindowSystem. This revision requires regression testing; official distribution is not yet active.
 
 ## Usage
