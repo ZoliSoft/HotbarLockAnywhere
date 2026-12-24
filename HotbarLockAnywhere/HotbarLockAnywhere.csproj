@@ -1,14 +1,14 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
     <Author>ZoliSoft</Author>
     <RepoUrl>https://github.com/ZoliSoft/HotbarLockAnywhere</RepoUrl>
     <IconUrl>https://raw.githubusercontent.com/ZoliSoft/HotbarLockAnywhere/main/images/icon.png</IconUrl>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <Name>Hotbar Lock Anywhere</Name>
-    <Punchline>Move the native Hotbar 1 padlock wherever you want.</Punchline>
-    <Description>Unlock placement, drag the native hotbar padlock, then relock placement. Includes configurable placement and visibility hotkeys and a reset to its original position. Open settings with /law.</Description>
-    <Tags>hotbar;hud;ui;padlock</Tags>
+    <Punchline>Move the native Hotbar 1 and cross hotbar padlocks wherever you want.</Punchline>
+    <Description>Unlock placement, drag the native hotbar padlock, then relock placement. Works with Hotbar 1 and the gamepad cross hotbar, each with its own saved position. Includes configurable placement and visibility hotkeys and a reset to the original positions. Placement uses the mouse. Open settings with /law.</Description>
+    <Tags>hotbar;crosshotbar;gamepad;hud;ui;padlock</Tags>
   </PropertyGroup>
   <ItemGroup>
     <!-- Dalamud's development loader checks images/icon.png beside the DLL. -->
